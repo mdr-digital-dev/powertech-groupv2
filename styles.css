@@ -1303,6 +1303,8 @@ select.form-control { cursor: pointer; }
 /* ── Trust bar: hide dividers at mid-desktop to prevent wrap artifacts ── */
 @media (max-width: 1200px) {
   .trust-divider { display: none; }
+  .trust-bar-inner { gap: 12px 22px; }
+  .trust-item { font-size: 0.74rem; letter-spacing: 0.3px; }
 }
 
 /* ── Tablet (≤1100px) — phone icon only, short support label ── */
@@ -1769,7 +1771,7 @@ select.form-control { cursor: pointer; }
   align-items: center;
   gap: 48px;
   padding-top: 108px;
-  padding-bottom: 68px;
+  padding-bottom: 40px;
   position: relative;
   z-index: 2;
 }
@@ -1786,12 +1788,12 @@ select.form-control { cursor: pointer; }
   line-height: 1.72;
   margin-bottom: 32px;
 }
-.hero-msp-copy .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.hero-msp-copy .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 .hero-review-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 18px;
+  margin-top: 20px;
   background: rgba(255,255,255,0.07);
   border: 1px solid rgba(255,255,255,0.14);
   border-radius: var(--radius-full);
@@ -1997,12 +1999,12 @@ select.form-control { cursor: pointer; }
   .hiw-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .hero-msp-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 100px; padding-bottom: 48px; }
+  .hero-msp-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 100px; padding-bottom: 36px; }
   .one-partner-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .hiw-grid { grid-template-columns: 1fr; }
-  .hero-msp-grid { padding-top: 90px; padding-bottom: 40px; }
+  .hero-msp-grid { padding-top: 90px; padding-bottom: 32px; }
 }
 .coverage-section .coverage-label{color:var(--blue,#48afdb);}
 
