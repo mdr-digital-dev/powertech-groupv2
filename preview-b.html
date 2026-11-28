@@ -112,6 +112,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8HHEC5Z6RH');</script>
 </head>
 <body>
+<script src="site-config.js"></script>
+<script src="announce.js"></script>
 
 <!-- ══════════════════ NAVBAR ══════════════════ -->
 <nav class="navbar" id="navbar">
@@ -926,7 +928,6 @@
 </footer>
 
 <script src="nav.js"></script>
-<script src="site-config.js"></script>
 <script>
 // Review "Read more" toggle
 document.querySelectorAll('.review-read-more').forEach(function(btn) {
@@ -960,36 +961,5 @@ document.querySelectorAll('.review-read-more').forEach(function(btn) {
   });
 </script>
 
-<!-- Blog notification toast -->
-<div id="blogToast" style="position:fixed;top:100px;left:24px;z-index:9999;background:#fff;border:1px solid #e5e5e5;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);max-width:340px;transform:translateX(-120%);opacity:0;transition:transform 0.5s cubic-bezier(0.16,1,0.3,1),opacity 0.4s ease;overflow:hidden;">
-  <button id="blogToastClose" style="position:absolute;top:8px;right:8px;background:none;border:none;cursor:pointer;color:#ccc;font-size:0.8rem;padding:4px;z-index:1;" aria-label="Dismiss"><i class="fas fa-times"></i></button>
-  <a href="blog-huntress-24-7-log-monitoring-pci" style="display:flex;align-items:flex-start;gap:14px;padding:16px 20px;text-decoration:none;">
-    <div style="flex-shrink:0;width:36px;height:36px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;">
-      <i class="fas fa-handshake" style="color:#fff;font-size:0.9rem;"></i>
-    </div>
-    <div style="min-width:0;">
-      <div style="font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--red);margin-bottom:4px;">New Partnership</div>
-      <div style="font-size:0.92rem;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:4px;">PowerTech Partners with Huntress</div>
-      <div style="font-size:0.78rem;color:#888;">24/7 log monitoring for PCI DSS compliance <i class="fas fa-arrow-right" style="font-size:0.65rem;margin-left:2px;"></i></div>
-    </div>
-  </a>
-</div>
-<script>
-(function(){
-  if(sessionStorage.getItem('blogToastDismissed')) return;
-  document.getElementById('blogToastClose').addEventListener('click',function(e){
-    e.stopPropagation();
-    var t=document.getElementById('blogToast');
-    t.style.transform='translateX(-120%)';
-    t.style.opacity='0';
-    sessionStorage.setItem('blogToastDismissed','1');
-  });
-  setTimeout(function(){
-    var t=document.getElementById('blogToast');
-    t.style.transform='translateX(0)';
-    t.style.opacity='1';
-  },3000);
-})();
-</script>
 </body>
 </html>
