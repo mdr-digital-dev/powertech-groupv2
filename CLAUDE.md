@@ -1,0 +1,214 @@
+# PowerTech Group of Chicago — Claude Code Handoff
+
+## Project Overview
+
+Client website for PowerTech Group of Chicago. Client contact is **Mick Baran**.
+Michael Rodriguez (mdr-digital) builds and maintains the site, writes SEO blog content monthly.
+
+**Live site:** https://www.powertechil.com
+**Repo:** `mdr-digital-dev/powertech-groupv2` (v2 is active — not the old `powertech-group` repo)
+**Local path:** `/Users/michaelrodriguez/Git_Projects/powertech-groupv2`
+**Hosting:** Vercel — auto-deploys from `main` on every push, ~30s build time
+**Stack:** Static HTML/CSS/JS, no build step, no package.json
+
+---
+
+## Branch Strategy
+
+| Branch | Purpose |
+|---|---|
+| `main` | Live site — every push deploys to powertechil.com immediately |
+| `msp-refresh` | Client preview — large hero redesign, NOT merged to main yet |
+
+Bug fixes, copy changes, and content updates go directly to `main`.
+Large redesigns go to `msp-refresh` first so Mick can preview via the Vercel preview URL.
+Never merge `msp-refresh` to `main` without explicit client approval.
+
+---
+
+## Key Files
+
+| File | Purpose |
+|---|---|
+| `styles.css` | All site styles |
+| `nav.js` | Navbar, dropdowns, mobile menu, scroll animations, counters |
+| `index.html` | Homepage |
+| `access-control.html` | Access control service page |
+| `wireless-network.html` | Wireless/network service page |
+| `managed-it.html` | Managed IT service page |
+| `blog.html` | Blog index |
+| `blog-*.html` | Individual blog posts (41 posts as of Nov 2026) |
+| `images/us-map.svg` | Hero map SVG (~260 lines) — heavily customized, too large to Read all at once |
+| `vercel.json` | CSP headers + clean URL routing (no .html extensions) |
+| `api/contact.js` | Vercel serverless function — Turnstile verify + Formspree proxy |
+| `logos/` | Partner brand logos (PNG + SVG) |
+| `sitemap.xml` | Update when new pages or blog posts are added |
+
+---
+
+## CSS Custom Properties
+
+```css
+--navy:       #25323d
+--blue:       #48afdb
+--blue-light: #6ac3e7
+--red:        #cc0000
+--white:      #ffffff
+```
+
+---
+
+## Factual Rules — Do Not Get These Wrong
+
+**Company facts:**
+- Serving clients since **2005** (not 1993 — corrected sitewide Nov 2026)
+- UL Listed #1624830-000
+- IL PACA Licensed #127-001634
+- Address: 838 S. Arthur Ave, Arlington Heights, IL 60005
+- Phone: 800-784-1299
+- Email: info@powertechgroupofchicago.com
+
+**Access control brands installed:**
+- **Brivo, Alarm.com, and Secunet** — the three current brands
+- All three are available as on-premise AND cloud-managed
+- All three provide the same spec and capabilities
+- **Avigilon is NOT a current install brand** — never reference Avigilon as something they install
+
+**IT / Network:**
+- PowerTech is a **Verizon business partner** — can provide dedicated business Internet
+- Keeps client phones and Internet redundant if primary ISP goes down
+- Mention on `wireless-network.html` and `managed-it.html` where relevant
+
+**Logo:**
+- The logo PNG is slightly too dark — CSS compensates: `filter: brightness(1.25) saturate(0.85)` on `.nav-logo-img` and `.footer-logo-img`
+- A properly updated PNG has not been provided yet
+
+---
+
+## SEO Conventions — Every Page Must Have
+
+- `<title>` tag
+- `<meta name="description">`
+- `<link rel="canonical">`
+- OG tags: `og:type`, `og:site_name`, `og:url`, `og:title`, `og:description`, `og:image`
+- Twitter card tags mirroring OG
+- `<meta name="keywords">`
+- JSON-LD structured data (LocalBusiness + BreadcrumbList minimum; Service schema on service pages; BlogPosting on blog posts)
+- Google Analytics snippet (`G-8HHEC5Z6RH`)
+
+Default OG image: `https://www.powertechil.com/logo-actual.png`
+
+When updating a page's brands or positioning, also update the meta description, OG tags, and keywords — they go stale otherwise.
+
+---
+
+## Blog Post Pattern
+
+Each post is a standalone `blog-*.html` file. Copy an existing post as template.
+
+When adding a new post:
+1. Create `blog-[slug]-chicago.html` with full SEO (meta, OG, Twitter, JSON-LD BlogPosting schema, GA)
+2. Add to `blog.html` index with "New" badge
+3. Update toast on `index.html` to point to the new post
+4. Add to `sitemap.xml`
+5. Commit + push to `main`
+
+Toast script in `index.html`: shows after 3s, auto-dismisses after 20s, respects `sessionStorage` so it doesn't repeat in the same session.
+
+---
+
+## Navigation
+
+Two desktop mega-dropdowns (Safety & Security, IT Services), plus Resources and About.
+Dropdowns auto-reposition via `requestAnimationFrame` + `getBoundingClientRect` in `nav.js:openMenu()` so they never overflow the viewport.
+Active nav link is set dynamically by `nav.js` — no manual `active` class needed in HTML.
+
+---
+
+## Contact Form
+
+`contact.html` uses Cloudflare Turnstile (bot protection) + Vercel serverless function at `/api/contact.js`.
+The function verifies Turnstile, validates fields, then proxies to Formspree.
+
+**Required Vercel env vars (set in Vercel dashboard):**
+- `FORMSPREE_ENDPOINT` — Formspree form POST URL
+- `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile secret key
+
+The Turnstile site key is in `contact.html` (`data-sitekey` attribute).
+
+---
+
+## Hero Map SVG (images/us-map.svg)
+
+~260 lines. Too large to Read all at once — always use `offset`/`limit`, or Grep to find a line number first.
+
+**SVG rendering rule:** Elements render in document order — later = on top. The HQ `<g>` must always be the last element so nearby Chicago dots don't layer over it.
+
+**main branch state:**
+- Light background rect `#eef3f8`, state fills `#c8d8e8`, stroke `#96b4c8`
+- HQ dot is light blue `#6ac3e7` with pulse animation, positioned last in SVG
+- Label color `#1e2d3d`
+
+**msp-refresh branch state (not live yet):**
+- Transparent background, dark slate state fills `#2d4356`
+- Radial glow gradient (`bgGlow`) over midwest
+- 20 animated connection arcs from HQ to client cities — `stroke-dashoffset` draw-on, staggered 0–0.5s delays
+- `prefers-reduced-motion`: arcs shown fully drawn, no animation
+- HQ marker: pulse (r=28) + core (r=13) + white ring (r=18) + "HQ · Arlington Heights, IL" text label
+
+---
+
+## msp-refresh Branch — Pending Changes (Not Live)
+
+These are on `msp-refresh` waiting for Mick's approval before merging to `main`:
+
+1. Hero map redesign — dark states, animated arcs, improved HQ marker
+2. Google Reviews pill moved from navbar into hero (under CTA buttons)
+3. `.hero-trust-inline` duplicate text row removed
+4. Map caption + legend (blue HQ dot, red client dot) below map image
+5. `.hero-msp-map` card styling removed — SVG floats cleanly with drop-shadow only
+6. Trust divider hidden at ≤1200px to fix mid-desktop flex wrap
+
+Do not merge to `main` without Mick's explicit sign-off.
+
+---
+
+## Working with Large Files
+
+```
+# SVG or any large file — read in chunks
+Read file_path offset:1 limit:20        # read opening block
+Grep pattern to find the line you need  # then jump to it
+Read file_path offset:<line> limit:15   # read just that area
+Edit the specific section
+```
+
+---
+
+## Common Task Checklists
+
+**Update copy on a service page:**
+1. Read the file first (required before Edit will work)
+2. Edit the section
+3. Update meta description + OG tags if brand/product info changed
+4. `git add <file> && git commit -m "..." && git push origin main`
+
+**Add a new blog post:**
+1. Copy existing `blog-*.html` as template, rename to `blog-[slug]-chicago.html`
+2. Update all meta, title, OG, JSON-LD BlogPosting schema, GA snippet
+3. Add card to `blog.html` with "New" badge
+4. Update toast in `index.html` to point to new post
+5. Add URL to `sitemap.xml`
+6. `git add` all changed files + commit + push to `main`
+
+**Preview a redesign before going live:**
+1. `git checkout msp-refresh`
+2. Make changes, `git push origin msp-refresh`
+3. Vercel generates a preview URL automatically — share with Mick
+4. Only merge to `main` after Mick approves
+
+**Sitewide fact check:**
+```bash
+grep -r "1993" *.html          # should return nothing
+grep -r "Avigilon" *.html      # should return nothing (except about.html certifications line)
+```
