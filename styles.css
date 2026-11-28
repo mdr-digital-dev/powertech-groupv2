@@ -1300,6 +1300,11 @@ select.form-control { cursor: pointer; }
   .nav-right { gap: 12px; }
 }
 
+/* ── Trust bar: hide dividers at mid-desktop to prevent wrap artifacts ── */
+@media (max-width: 1200px) {
+  .trust-divider { display: none; }
+}
+
 /* ── Tablet (≤1100px) — phone icon only, short support label ── */
 @media (max-width: 1100px) {
   .nav-rating-badge { display: none; }
@@ -1781,27 +1786,31 @@ select.form-control { cursor: pointer; }
   margin-bottom: 32px;
 }
 .hero-msp-copy .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-.hero-trust-inline {
-  display: flex;
-  flex-wrap: wrap;
+.hero-review-link {
+  display: inline-flex;
   align-items: center;
-  row-gap: 6px;
+  gap: 7px;
+  margin-top: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--radius-full);
+  padding: 7px 16px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.hero-review-link:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); }
+.hero-review-stars { color: var(--blue); font-size: 0.75rem; letter-spacing: 2px; }
+.hero-review-text  { font-size: 0.78rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+.hero-msp-map { position: relative; }
+.hero-msp-map img { width: 100%; display: block; filter: drop-shadow(0 4px 32px rgba(72,175,219,0.18)); }
+.map-caption {
+  margin: 6px 0 0;
   font-size: 0.72rem;
-  color: rgba(255,255,255,0.52);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
 }
-.hero-trust-inline span { padding: 0 10px; }
-.hero-trust-inline span:first-child { padding-left: 0; }
-.hero-trust-inline .htd { color: rgba(255,255,255,0.2); padding: 0; }
-.hero-msp-map {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.hero-msp-map img { width: 100%; display: block; }
+.map-legend-hq     { color: #6ac3e7; }
+.map-legend-client { color: #E5333B; }
 .hero-msp-video {
   border-radius: 12px;
   overflow: hidden;
