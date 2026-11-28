@@ -985,6 +985,11 @@ document.querySelectorAll('.review-read-more').forEach(function(btn) {
     var t=document.getElementById('blogToast');
     t.style.transform='translateX(0)';
     t.style.opacity='1';
+    setTimeout(function(){
+      t.style.transform='translateX(-120%)';
+      t.style.opacity='0';
+      sessionStorage.setItem('blogToastDismissed','1');
+    },20000);
   },3000);
 })();
 </script>

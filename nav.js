@@ -70,6 +70,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (el !== li) el.classList.remove('open');
       });
       li.classList.add('open');
+      // Reposition if dropdown overflows the viewport
+      if (menu) {
+        menu.style.left = '';
+        menu.style.transform = '';
+        requestAnimationFrame(() => {
+          const rect = menu.getBoundingClientRect();
+          if (rect.right > window.innerWidth - 8) {
+            const shift = rect.right - (window.innerWidth - 8);
+            menu.style.left = `calc(50% - ${shift}px)`;
+          }
+          if (rect.left < 8) {
+            menu.style.left = '0';
+            menu.style.transform = 'none';
+          }
+        });
+      }
     }
     function scheduleClose() {
       closeTimer = setTimeout(() => li.classList.remove('open'), 300);
