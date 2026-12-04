@@ -40,12 +40,15 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 |---|---|
 | `styles.css` | All site styles |
 | `nav.js` | Navbar, dropdowns, mobile menu, scroll animations, counters |
+| `site-config.js` | Sitewide settings in `window.PTG` — Google rating/review count and `ANNOUNCEMENT` (top bar). Loaded right after `<body>` on every page |
+| `announce.js` | Renders the top announcement bar from `PTG.ANNOUNCEMENT`; ✕ dismissal saved in localStorage per announcement. `ANNOUNCEMENT: null` = no bar |
+| `media/` | Self-hosted video + posters: `powertech-explainer.*` (homepage How It Works), `powertech-managed-it.*` (old Managed IT video) |
 | `index.html` | Homepage |
 | `access-control.html` | Access control service page |
 | `wireless-network.html` | Wireless/network service page |
 | `managed-it.html` | Managed IT service page |
 | `blog.html` | Blog index |
-| `blog-*.html` | Individual blog posts (41 posts as of Nov 2026) |
+| `blog-*.html` | Individual blog posts (41 posts as of Dec 2026) |
 | `images/us-map.svg` | Hero map SVG (~260 lines) — heavily customized, too large to Read all at once |
 | `vercel.json` | CSP headers + clean URL routing (no .html extensions) |
 | `api/contact.js` | Vercel serverless function — Turnstile verify + Formspree proxy |
@@ -87,6 +90,11 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 - Keeps client phones and Internet redundant if primary ISP goes down
 - Mention on `wireless-network.html` and `managed-it.html` where relevant
 
+**Media / video:**
+- Homepage How It Works: "PowerTech Explainer (updated)" — self-hosted in `media/` (Michael's choice, Dec 2026)
+- Managed IT "Watch the Overview": switching to a Google Drive embed in issue #4 / PR #5 (until that merges, live still uses `media/powertech-managed-it.*`). Embed format: (`https://drive.google.com/file/d/<id>/preview`, 16:9 iframe). CSP `frame-src` in `vercel.json` must include `https://drive.google.com`
+- New videos: embed Drive or YouTube by default; never edit video content
+
 **Logo:**
 - The logo PNG is slightly too dark — CSS compensates: `filter: brightness(1.25) saturate(0.85)` on `.nav-logo-img` and `.footer-logo-img`
 - A properly updated PNG has not been provided yet
@@ -121,7 +129,7 @@ When adding a new post:
 4. Add to `sitemap.xml`
 5. Follow the Change-Request Workflow: issue branch → PR → preview → approval
 
-Toast script in `index.html`: shows after 3s, auto-dismisses after 20s, respects `sessionStorage` so it doesn't repeat in the same session.
+The old floating blog toast is gone (replaced Nov 2026 by the config-driven announcement bar). To announce something, set `PTG.ANNOUNCEMENT` in `site-config.js`: `{ label, text, short, href, linkText, theme: 'navy'|'red' }`. **Currently `null` — Mick asked (Dec 2026) not to advertise partners like Huntress there.** Don't turn it back on without a request.
 
 ---
 
@@ -152,12 +160,7 @@ The Turnstile site key is in `contact.html` (`data-sitekey` attribute).
 
 **SVG rendering rule:** Elements render in document order — later = on top. The HQ `<g>` must always be the last element so nearby Chicago dots don't layer over it.
 
-**main branch state:**
-- Light background rect `#eef3f8`, state fills `#c8d8e8`, stroke `#96b4c8`
-- HQ dot is light blue `#6ac3e7` with pulse animation, positioned last in SVG
-- Label color `#1e2d3d`
-
-**Hero map state (msp-refresh redesign — merged and live since Nov 2026):**
+**Current state (live):**
 - Transparent background, dark slate state fills `#2d4356`
 - Radial glow gradient (`bgGlow`) over midwest
 - 20 animated connection arcs from HQ to client cities — `stroke-dashoffset` draw-on, staggered 0–0.5s delays
@@ -197,5 +200,5 @@ Edit the specific section
 **Sitewide fact check:**
 ```bash
 grep -r "1993" *.html          # should return nothing
-grep -r "Avigilon" *.html      # should return nothing (except about.html certifications line)
+grep -r "Avigilon" *.html      # only camera mentions are OK (about.html, camera blogs, homepage logo strip) — never as an access control brand
 ```
