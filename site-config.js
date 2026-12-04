@@ -13,5 +13,5 @@ var PTG = {
   EMBED_URL    : 'https://maps.google.com/maps?q=838+S+Arthur+Ave,+Arlington+Heights,+IL+60005&t=m&z=15&ie=UTF8&iwloc=&output=embed',
   RATING       : 5.0,
   REVIEW_COUNT : 8,
-  ANNOUNCEMENT : { label: 'New', text: 'PowerTech partners with Huntress for 24/7 log monitoring', short: '24/7 monitoring with Huntress', href: '/blog-huntress-24-7-log-monitoring-pci', theme: 'red' }
+  ANNOUNCEMENT : null
 };
