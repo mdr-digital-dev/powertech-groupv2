@@ -13,16 +13,24 @@ Michael Rodriguez (mdr-digital) builds and maintains the site, writes SEO blog c
 
 ---
 
-## Branch Strategy
+## Change-Request Workflow (MANDATORY — since Dec 3, 2026)
 
-| Branch | Purpose |
-|---|---|
-| `main` | Live site — every push deploys to powertechil.com immediately |
-| `msp-refresh` | Client preview — large hero redesign, NOT merged to main yet |
+Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, Mac Orzel, Santiago Calderon), forwarded or pasted by Michael — even a one-word copy fix. Michael approves everything. **Nothing goes live without two approvals.**
 
-Bug fixes, copy changes, and content updates go directly to `main`.
-Large redesigns go to `msp-refresh` first so Mick can preview via the Vercel preview URL.
-Never merge `msp-refresh` to `main` without explicit client approval.
+1. **Intake** — one GitHub Issue per ask in `mdr-digital-dev/powertech-groupv2` (split unrelated asks). Body: exact ask quoted, sender, date, links, checklist of individual changes. Label `requested`.
+2. **Build** — branch `issue-<n>-<short-slug>` off `main`. Only the requested change: no refactors, no extra edits. If an ask is unclear or contradicts the site, comment on the issue and ask Michael instead of guessing. Open a PR that says `Closes #<n>` and lists what changed.
+3. **Preview** — Vercel builds a preview per PR. Check it builds and loads at desktop and mobile widths. Comment the preview URL + plain-language summary (before/after screenshots if possible) on the issue. Label `in review`.
+4. **Approval** — Michael reviews, then sends the link to Mick (label `waiting on Mick`). Merge only when Michael says **both** (a) Mick confirmed and (b) "push it". Either alone is not enough.
+5. **Revisions** — same issue, same branch (preview URL stays the same). Re-post the summary.
+6. **Push live** — on "push it": merge the PR, confirm the production deploy succeeded and the live page shows the change, label `live`, close the issue, give Michael a one-line summary to forward to Mick.
+7. **Undo** — if something looks wrong live, tell Michael and offer to revert the merge or promote the previous Vercel deployment. Never without his OK.
+
+**Rules**
+- Never push directly to `main` — every change goes through a PR.
+- Never change DNS, domains, env vars, billing, or Vercel project settings.
+- "What's open?" → list issues by label: `requested`, `in review`, `waiting on Mick`, `live`.
+- Media: link it or add files to `media/`. Never alter video content. Keep large videos hosted (Google Drive or YouTube embed) unless Michael says otherwise. Drive files must be shared "anyone with the link" to embed — if not, tell Michael.
+- Never email PowerTech. Michael sends everything.
 
 ---
 
@@ -109,9 +117,9 @@ Each post is a standalone `blog-*.html` file. Copy an existing post as template.
 When adding a new post:
 1. Create `blog-[slug]-chicago.html` with full SEO (meta, OG, Twitter, JSON-LD BlogPosting schema, GA)
 2. Add to `blog.html` index with "New" badge
-3. Update toast on `index.html` to point to the new post
+3. Optionally point `PTG.ANNOUNCEMENT` in `site-config.js` at the new post (currently `null` — Mick asked to hide the bar)
 4. Add to `sitemap.xml`
-5. Commit + push to `main`
+5. Follow the Change-Request Workflow: issue branch → PR → preview → approval
 
 Toast script in `index.html`: shows after 3s, auto-dismisses after 20s, respects `sessionStorage` so it doesn't repeat in the same session.
 
@@ -149,27 +157,12 @@ The Turnstile site key is in `contact.html` (`data-sitekey` attribute).
 - HQ dot is light blue `#6ac3e7` with pulse animation, positioned last in SVG
 - Label color `#1e2d3d`
 
-**msp-refresh branch state (not live yet):**
+**Hero map state (msp-refresh redesign — merged and live since Nov 2026):**
 - Transparent background, dark slate state fills `#2d4356`
 - Radial glow gradient (`bgGlow`) over midwest
 - 20 animated connection arcs from HQ to client cities — `stroke-dashoffset` draw-on, staggered 0–0.5s delays
 - `prefers-reduced-motion`: arcs shown fully drawn, no animation
 - HQ marker: pulse (r=28) + core (r=13) + white ring (r=18) + "HQ · Arlington Heights, IL" text label
-
----
-
-## msp-refresh Branch — Pending Changes (Not Live)
-
-These are on `msp-refresh` waiting for Mick's approval before merging to `main`:
-
-1. Hero map redesign — dark states, animated arcs, improved HQ marker
-2. Google Reviews pill moved from navbar into hero (under CTA buttons)
-3. `.hero-trust-inline` duplicate text row removed
-4. Map caption + legend (blue HQ dot, red client dot) below map image
-5. `.hero-msp-map` card styling removed — SVG floats cleanly with drop-shadow only
-6. Trust divider hidden at ≤1200px to fix mid-desktop flex wrap
-
-Do not merge to `main` without Mick's explicit sign-off.
 
 ---
 
@@ -191,21 +184,15 @@ Edit the specific section
 1. Read the file first (required before Edit will work)
 2. Edit the section
 3. Update meta description + OG tags if brand/product info changed
-4. `git add <file> && git commit -m "..." && git push origin main`
+4. Follow the Change-Request Workflow: issue branch → PR → preview → approval
 
 **Add a new blog post:**
 1. Copy existing `blog-*.html` as template, rename to `blog-[slug]-chicago.html`
 2. Update all meta, title, OG, JSON-LD BlogPosting schema, GA snippet
 3. Add card to `blog.html` with "New" badge
-4. Update toast in `index.html` to point to new post
+4. Optionally point `PTG.ANNOUNCEMENT` in `site-config.js` at the new post
 5. Add URL to `sitemap.xml`
-6. `git add` all changed files + commit + push to `main`
-
-**Preview a redesign before going live:**
-1. `git checkout msp-refresh`
-2. Make changes, `git push origin msp-refresh`
-3. Vercel generates a preview URL automatically — share with Mick
-4. Only merge to `main` after Mick approves
+6. Follow the Change-Request Workflow (issue → branch → PR → preview → approval)
 
 **Sitewide fact check:**
 ```bash
