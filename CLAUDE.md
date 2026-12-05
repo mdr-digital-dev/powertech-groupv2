@@ -42,7 +42,7 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 | `nav.js` | Navbar, dropdowns, mobile menu, scroll animations, counters |
 | `site-config.js` | Sitewide settings in `window.PTG` — Google rating/review count and `ANNOUNCEMENT` (top bar). Loaded right after `<body>` on every page |
 | `announce.js` | Renders the top announcement bar from `PTG.ANNOUNCEMENT`; ✕ dismissal saved in localStorage per announcement. `ANNOUNCEMENT: null` = no bar |
-| `media/` | Self-hosted video + posters: `powertech-explainer.*` (homepage How It Works), `powertech-managed-it.*` (old Managed IT video) |
+| `media/` | Self-hosted video + posters: `powertech-explainer.*` (homepage How It Works), `powertech-managed-it.*` (old Managed IT video, unused) |
 | `index.html` | Homepage |
 | `access-control.html` | Access control service page |
 | `wireless-network.html` | Wireless/network service page |
@@ -92,7 +92,7 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 
 **Media / video:**
 - Homepage How It Works: "PowerTech Explainer (updated)" — self-hosted in `media/` (Michael's choice, Dec 2026)
-- Managed IT "Watch the Overview": switching to a Google Drive embed in issue #4 / PR #5 (until that merges, live still uses `media/powertech-managed-it.*`). Embed format: (`https://drive.google.com/file/d/<id>/preview`, 16:9 iframe). CSP `frame-src` in `vercel.json` must include `https://drive.google.com`
+- Managed IT "Watch the Overview": Google Drive embed of "PowerTech Group — Managed IT Services" (live since Dec 3, 2026; `https://drive.google.com/file/d/<id>/preview`, 16:9 iframe). CSP `frame-src` in `vercel.json` must include `https://drive.google.com`. `media/powertech-managed-it.*` is the old, now-unused video
 - New videos: embed Drive or YouTube by default; never edit video content
 
 **Logo:**
