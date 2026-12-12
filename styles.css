@@ -2187,3 +2187,7 @@ html.has-announce .mobile-menu { top: calc(var(--nav-height) + var(--announce-of
 .sa-group li { font-size: 0.9rem; color: #46525e; padding: 3px 0; break-inside: avoid; }
 @media (max-width: 1024px) { .sa-nationwide { grid-template-columns: repeat(2, 1fr); } .sa-groups { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .sa-nationwide, .sa-groups { grid-template-columns: 1fr; } }
+
+/* About page stats row */
+.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+@media (max-width: 768px) { .about-stats { grid-template-columns: repeat(2, 1fr); row-gap: 32px; } }
