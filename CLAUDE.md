@@ -71,6 +71,12 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 
 ## Factual Rules — Do Not Get These Wrong
 
+**Positioning — NATIONWIDE (Michael, Dec 2026):**
+- PowerTech serves businesses **nationwide**. Lead every page, heading, and meta description with nationwide.
+- Chicagoland only as HQ: "Headquartered in Arlington Heights, IL." Never "across Chicagoland", "Chicago-area businesses", or town lists in visible copy.
+- The 75 IL towns live only on `/about#service-areas` (plus JSON-LD `areaServed`). Blog posts with Chicago SEO slugs are the only exception.
+- Before shipping copy: `grep -il "chicagoland\|chicago-area\|suburbs" *.html | grep -v blog-` and check each hit.
+
 **Company facts:**
 - Serving clients since **2005** (not 1993 — corrected sitewide Nov 2026)
 - UL Listed #1624830-000
