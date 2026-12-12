@@ -92,7 +92,7 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 
 **Media / video:**
 - Homepage How It Works: "PowerTech Explainer (updated)" — self-hosted in `media/` (Michael's choice, Dec 2026)
-- Managed IT "Watch the Overview": Google Drive embed of "PowerTech Group — Managed IT Services" (live since Dec 3, 2026; `https://drive.google.com/file/d/<id>/preview`, 16:9 iframe). CSP `frame-src` in `vercel.json` must include `https://drive.google.com`. `media/powertech-managed-it.*` is the old, now-unused video
+- Managed IT "Watch the Overview": "PowerTech Group — Managed IT Services" — self-hosted in `media/powertech-managed-it-services.*` (moved off the Google Drive embed Dec 2026 because it would not play on Android; Michael's OK). `media/powertech-managed-it.*` is the old, now-unused video
 - New videos: embed Drive or YouTube by default; never edit video content
 
 **Logo:**
