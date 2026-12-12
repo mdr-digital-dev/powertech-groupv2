@@ -2191,3 +2191,56 @@ html.has-announce .mobile-menu { top: calc(var(--nav-height) + var(--announce-of
 /* About page stats row */
 .about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
 @media (max-width: 768px) { .about-stats { grid-template-columns: repeat(2, 1fr); row-gap: 32px; } }
+
+/* ══ Mobile fixes (issue #23) — phones only, desktop unchanged ══ */
+@media (max-width: 768px) {
+  /* iOS Safari zooms into any field under 16px */
+  .form-control, input, select, textarea { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  /* Hero: map right under the headline so "nationwide" shows on the first screen */
+  .hero-msp-grid { display: flex; flex-direction: column; gap: 0; padding-top: 84px; }
+  .hero-msp-copy { display: contents; }
+  .hero-msp-copy .hero-badge { order: 1; align-self: flex-start; margin-bottom: 14px !important; }
+  .hero-msp-copy h1          { order: 2; margin-bottom: 8px; }
+  .hero-msp-map              { order: 3; margin: 0 -6px 12px; }
+  .hero-msp-copy .hero-subtitle { order: 4; margin-bottom: 20px; }
+  .hero-msp-copy .hero-ctas  { order: 5; }
+  .hero-review-link          { order: 6; align-self: flex-start; }
+  .hero-badge { font-size: 0.72rem; }
+
+  /* Reviews: swipeable row instead of 6 stacked cards */
+  .reviews-grid {
+    display: flex; gap: 12px; overflow-x: auto;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin: 0 -16px 24px; padding: 4px 16px 12px;
+    scrollbar-width: none;
+  }
+  .reviews-grid::-webkit-scrollbar { display: none; }
+  .reviews-grid .review-card { flex: 0 0 85%; scroll-snap-align: center; }
+  .reviews-grid .review-card:hover { transform: none; }
+
+  /* Services: two cards per row */
+  .solutions-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .solution-card  { padding: 16px 14px; }
+  .solution-card .solution-icon { width: 40px; height: 40px; font-size: 1rem; margin-bottom: 10px; }
+  .solution-card h3 { font-size: 0.92rem; margin-bottom: 6px; }
+  .solution-card p  { font-size: 0.8rem; line-height: 1.5; margin-bottom: 8px; }
+
+  /* What Proactive IT Means: compact cards, icon beside heading */
+  .proactive-grid { gap: 10px; }
+  .proactive-grid > div {
+    padding: 16px !important;
+    display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; align-items: center;
+  }
+  .proactive-grid > div > div:first-child { width: 36px !important; height: 36px !important; margin-bottom: 0 !important; }
+  .proactive-grid > div h3 { margin-bottom: 0 !important; }
+  .proactive-grid > div p  { grid-column: 1 / -1; margin-top: 8px !important; font-size: 0.85rem !important; line-height: 1.55 !important; }
+
+  /* Bigger tap targets */
+  .link-arrow { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-links { gap: 0; }
+  .footer-links a, .footer-contact-row a { min-height: 40px; display: inline-flex; align-items: center; }
+  .contact-detail a[href^="tel:"], .contact-detail a[href^="mailto:"] { display: inline-block; padding: 10px 0; }
+  article a[href^="blog-"] { display: inline-block; padding: 10px 0; }
+}
