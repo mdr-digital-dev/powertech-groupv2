@@ -35,6 +35,7 @@
   "redirects": [
     { "source": "/wp-content/:path*", "destination": "/", "permanent": false },
     { "source": "/wp-admin/:path*", "destination": "/", "permanent": false },
-    { "source": "/xmlrpc.php", "destination": "/", "permanent": false }
+    { "source": "/xmlrpc.php", "destination": "/", "permanent": false },
+    { "source": "/blog-huntress-24-7-log-monitoring-pci", "destination": "/blog-24-7-log-monitoring-pci-chicago", "permanent": true }
   ]
 }

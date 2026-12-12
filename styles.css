@@ -1907,8 +1907,8 @@ select.form-control { cursor: pointer; }
 }
 .one-partner-converge i { color: var(--blue); }
 
-/* Huntress promo card (IT services section) */
-.huntress-promo-card {
+/* 24/7 log monitoring promo card (IT services section) */
+.log-promo-card {
   margin-top: 20px;
   background: rgba(72,175,219,0.06);
   border: 1px solid rgba(72,175,219,0.25);
@@ -1921,7 +1921,7 @@ select.form-control { cursor: pointer; }
   flex-wrap: wrap;
   text-decoration: none;
 }
-.huntress-promo-card:hover { background: rgba(72,175,219,0.1); }
+.log-promo-card:hover { background: rgba(72,175,219,0.1); }
 .hp-new { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); flex-shrink: 0; }
 .hp-text { font-size: 0.9rem; font-weight: 600; color: var(--navy); flex: 1; }
 .hp-arrow { color: var(--blue); flex-shrink: 0; }
