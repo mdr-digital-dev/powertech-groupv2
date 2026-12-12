@@ -1907,8 +1907,8 @@ select.form-control { cursor: pointer; }
 }
 .one-partner-converge i { color: var(--blue); }
 
-/* Huntress promo card (IT services section) */
-.huntress-promo-card {
+/* 24/7 log monitoring promo card (IT services section) */
+.log-promo-card {
   margin-top: 20px;
   background: rgba(72,175,219,0.06);
   border: 1px solid rgba(72,175,219,0.25);
@@ -1921,7 +1921,7 @@ select.form-control { cursor: pointer; }
   flex-wrap: wrap;
   text-decoration: none;
 }
-.huntress-promo-card:hover { background: rgba(72,175,219,0.1); }
+.log-promo-card:hover { background: rgba(72,175,219,0.1); }
 .hp-new { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); flex-shrink: 0; }
 .hp-text { font-size: 0.9rem; font-weight: 600; color: var(--navy); flex: 1; }
 .hp-arrow { color: var(--blue); flex-shrink: 0; }
@@ -2148,3 +2148,42 @@ html.has-announce .mobile-menu { top: calc(var(--nav-height) + var(--announce-of
   .announce-full { display: none; }
   .announce-short { display: inline; }
 }
+
+/* "What Proactive IT Means for You" — 5 cards: one row of 5 on wide screens,
+   centered 3 + 2 on mid widths, stacked on phones (no orphan card) */
+.proactive-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.proactive-grid > div { flex: 0 1 calc((100% - 80px) / 5); min-width: 0; }
+@media (max-width: 1240px) { .proactive-grid > div { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 760px)  { .proactive-grid > div { flex-basis: 100%; } }
+/* ── Proudly Serving Nationwide (homepage #serving) ── */
+.nationwide-section { background: var(--navy); padding: 80px 0; position: relative; overflow: hidden; }
+.nationwide-section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(72,175,219,0.16), transparent 60%); pointer-events: none; }
+.nationwide-section .container { position: relative; }
+.nw-title { color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.nw-title em { font-style: normal; color: var(--blue); }
+.nw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.nw-tile { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 28px 24px; text-align: center; }
+.nw-icon { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: rgba(72,175,219,0.15); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.nw-tile h3 { color: #fff; font-size: 1.05rem; font-weight: 700; margin: 0 0 8px; }
+.nw-tile p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.6; margin: 0; }
+.nw-local { margin: 40px auto 0; max-width: 900px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.nw-local h3 { color: #fff; font-size: 1rem; font-weight: 700; margin: 0; }
+.nw-local h3 i { color: var(--red); margin-right: 6px; }
+.nw-local-link { display: inline-block; margin-top: 8px; color: var(--blue); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.nw-local-link:hover { color: var(--blue-light); }
+@media (max-width: 1024px) { .nw-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .nw-grid { grid-template-columns: 1fr; } .nationwide-section { padding: 56px 0; } }
+
+/* ── Service Areas page ── */
+.sa-nationwide { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sa-nationwide > div { background: #fff; border: 1px solid #e5e9ee; border-radius: 12px; padding: 28px 24px; text-align: center; }
+.sa-nationwide i { font-size: 1.5rem; color: var(--blue); margin-bottom: 12px; }
+.sa-nationwide h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 6px; }
+.sa-nationwide p { font-size: 0.9rem; color: #5a6672; margin: 0; line-height: 1.6; }
+.sa-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sa-group { background: #fff; border: 1px solid #e5e9ee; border-radius: 12px; padding: 24px; }
+.sa-group h3 { font-size: 1rem; color: var(--navy); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--blue); }
+.sa-group ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 16px; }
+.sa-group li { font-size: 0.9rem; color: #46525e; padding: 3px 0; break-inside: avoid; }
+@media (max-width: 1024px) { .sa-nationwide { grid-template-columns: repeat(2, 1fr); } .sa-groups { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .sa-nationwide, .sa-groups { grid-template-columns: 1fr; } }
