@@ -2148,3 +2148,10 @@ html.has-announce .mobile-menu { top: calc(var(--nav-height) + var(--announce-of
   .announce-full { display: none; }
   .announce-short { display: inline; }
 }
+
+/* "What Proactive IT Means for You" — 5 cards: one row of 5 on wide screens,
+   centered 3 + 2 on mid widths, stacked on phones (no orphan card) */
+.proactive-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.proactive-grid > div { flex: 0 1 calc((100% - 80px) / 5); min-width: 0; }
+@media (max-width: 1240px) { .proactive-grid > div { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 760px)  { .proactive-grid > div { flex-basis: 100%; } }
