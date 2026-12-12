@@ -2163,5 +2163,21 @@ html.has-announce .mobile-menu { top: calc(var(--nav-height) + var(--announce-of
 .nw-local { margin: 40px auto 0; max-width: 900px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
 .nw-local h3 { color: #fff; font-size: 1rem; font-weight: 700; margin: 0; }
 .nw-local h3 i { color: var(--red); margin-right: 6px; }
+.nw-local-link { display: inline-block; margin-top: 8px; color: var(--blue); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.nw-local-link:hover { color: var(--blue-light); }
 @media (max-width: 1024px) { .nw-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .nw-grid { grid-template-columns: 1fr; } .nationwide-section { padding: 56px 0; } }
+
+/* ── Service Areas page ── */
+.sa-nationwide { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sa-nationwide > div { background: #fff; border: 1px solid #e5e9ee; border-radius: 12px; padding: 28px 24px; text-align: center; }
+.sa-nationwide i { font-size: 1.5rem; color: var(--blue); margin-bottom: 12px; }
+.sa-nationwide h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 6px; }
+.sa-nationwide p { font-size: 0.9rem; color: #5a6672; margin: 0; line-height: 1.6; }
+.sa-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sa-group { background: #fff; border: 1px solid #e5e9ee; border-radius: 12px; padding: 24px; }
+.sa-group h3 { font-size: 1rem; color: var(--navy); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--blue); }
+.sa-group ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 16px; }
+.sa-group li { font-size: 0.9rem; color: #46525e; padding: 3px 0; break-inside: avoid; }
+@media (max-width: 1024px) { .sa-nationwide { grid-template-columns: repeat(2, 1fr); } .sa-groups { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .sa-nationwide, .sa-groups { grid-template-columns: 1fr; } }
