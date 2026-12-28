@@ -99,6 +99,7 @@ Applies to **every** request from PowerTech (Mick Baran mbaran@powertechil.com, 
 **Media / video:**
 - Homepage How It Works: "PowerTech Explainer (updated)" — self-hosted in `media/` (Michael's choice, Dec 2026)
 - Managed IT "Watch the Overview": "PowerTech Group — Managed IT Services" — self-hosted in `media/powertech-managed-it-services.*` (moved off the Google Drive embed Dec 2026 because it would not play on Android; Michael's OK). `media/powertech-managed-it.*` is the old, now-unused video
+- Security Cameras and Access Control "Watch the Overview" videos: self-hosted in `media/powertech-cctv.*` and `media/powertech-access-control.*` (Michael's OK, Dec 2026, same Android reason)
 - New videos: embed Drive or YouTube by default; never edit video content
 
 **Logo:**
